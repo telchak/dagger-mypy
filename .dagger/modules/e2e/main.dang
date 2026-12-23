@@ -41,7 +41,7 @@ type E2e {
       run(check)
       "unexpected success"
     } rescue {
-      err: Error => err.message
+      err: Error! => err.message
     }
   }
 
@@ -65,7 +65,7 @@ type E2e {
     let ws = git(repo).head.tree.asWorkspace
     let projects = mypy.projects(ws)
     assert(same(projects.keys, ["pytest_otel"]), "pytest projects: " + projects.keys.join(", "))
-    let verdict = failure(projects.batch.typeCheck(ws))
+    let verdict = failure(projects.typeCheck(ws))
     assert(
       verdict == "unexpected success" or verdict.contains("mypy failed (exit 1)"),
       "type-checking pytest_otel did not run to a verdict: " + verdict,
@@ -141,7 +141,6 @@ type E2e {
     run(
       projects
         .subset(keys: [fixture("clean"), fixture("dotted"), fixture("setupcfg"), fixture("files-config")])
-        .batch
         .typeCheck(ws),
     )
     null
@@ -158,7 +157,7 @@ type E2e {
       own.contains(fixture("failing") + ": mypy failed (exit 1)") and own.contains("Incompatible return value type"),
       "the failing project's error did not name it and mypy's findings: " + own,
     )
-    let batch = failure(projects.subset(keys: [fixture("clean"), fixture("failing")]).batch.typeCheck(ws))
+    let batch = failure(projects.subset(keys: [fixture("clean"), fixture("failing")]).typeCheck(ws))
     assert(batch.contains(fixture("failing")), "the batch did not name the failing project: " + batch)
     assert(batch.contains(fixture("clean") + ":") == false, "the batch blamed the clean project: " + batch)
     null
@@ -194,7 +193,7 @@ type E2e {
   """
   dependenciesCheck(ws: Workspace!): Void @check {
     let projects = mypy.projects(ws.withWorkdir("."))
-    run(projects.subset(keys: [fixture("deps"), fixture("requirements")]).batch.typeCheck(ws))
+    run(projects.subset(keys: [fixture("deps"), fixture("requirements")]).typeCheck(ws))
     null
   }
 

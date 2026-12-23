@@ -1,9 +1,9 @@
 name = "e2e"
-engineVersion = "v1.0.0-beta.15"
+engineVersion = "v1.0.0"
 
 [runtime]
-  source = "dang"
+source = "dang"
 
 [[dependencies]]
-  name = "mypy"
-  source = "../../.."
+name = "mypy"
+source = "../../.."
